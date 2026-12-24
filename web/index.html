@@ -1,40 +1,29 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mill Shift | Compare Canadian sawmill production and shipments</title><link rel="stylesheet" href="./style.css"><script defer src="./data.js"></script><script defer src="./app.js"></script></head>
+<body><header><div class="wrap"><div class="mast"><a href="https://coolcode.ca/">CoolCode.ca</a><span>Forestry &nbsp; / &nbsp; Canada</span></div>
+<h1>Mill Shift</h1>
+<p class="intro">Are Canada’s sawmills cutting more lumber? Explore how much wood mills produced, how much they shipped and what was left in stock.</p><small>No account · No tracking · Official sources</small></div></header>
+<main><noscript>Enable JavaScript for interactive charts or use the Statistics Canada links at the bottom.</noscript>
+<div class="controls"><label>Region<select id="region"></select></label><label>Type of lumber<select id="wood"></select></label><label>Observation month<select id="month"></select></label></div>
+<div class="tags"><strong>Try a question</strong><button id="bc">Is B.C. cutting more softwood?</button><button id="spruce">How much spruce, pine and fir?</button><button id="hardwood">Quebec hardwood</button></div>
+<section><span class="eyebrow" id="focus"></span><h2 id="result" aria-live="polite"></h2><p class="note">Select any measure to graph it. Volumes in thousands of cubic metres (1,000 m³). Changes compare the same month one year earlier.</p>
+<div id="cards"></div><div class="line"><h3 id="series"></h3><label>Time span<select id="zoom"><option value="36">Last 3 years</option><option value="60" selected>Last 5 years</option><option value="999">Since 2014</option></select></label></div>
+<svg id="chart" role="img" aria-label="Monthly lumber volume over time"></svg>
+<label>Slide through available months<input id="slider" type="range" min="0" step="1"></label>
+<p class="note" id="flag"></p><p id="compare" class="highlight"></p></section>
+<div class="split"><section><h2>Compare the same month</h2><p class="note" id="seasontitle"></p><div id="season"></div><p class="note">Hatched bars show modelled estimates before the survey changed in 2019. Choose a bar to jump to that month.</p></section>
+<section><h2>Across Canada</h2><p class="note" id="regiontitle"></p><div id="regions"></div><p class="note">Select a place to explore its history. Provincial totals overlap with Canada and B.C. includes subregions. The northern interior also covers the three territories. Never add these rows together.</p></section></div>
+<details><summary>See every month and download data</summary><p id="coverage"></p><button id="export">Export selected series · CSV</button><div class="scroll" tabindex="0" aria-label="Monthly series"><table><thead><tr><th>Month</th><th>Cut</th><th>Shipped</th><th>In stock</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<section><span class="eyebrow">From the archive · 2003–2018</span><h2>How far back can we look?</h2><p id="pastTitle"></p><div id="older"></div><p class="note">Total softwood production only, in 1,000 m³. Statistics Canada’s <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610004501">earlier survey table</a> used another goods classification. The two tables overlap from 2014 to 2018. Keep them separate when comparing trends.</p></section>
+<section><span class="eyebrow">Behind the numbers</span><h2>What happened at individual mills?</h2><p>A mill can stop while output rises elsewhere. These selected B.C. announcements tell a local story. The charts measure a whole region.</p>
+<ol id="events" class="list">
+<li><time>December 15, 2026</time><strong>Mackenzie</strong><p>Conifex announced a temporary pause after restarting on November 30. <a href="https://vancouver.citynews.ca/2026/12/15/bc-sawmill-shut-down-devastating-setback/">Canadian Press</a></p></li>
+<li><time>September 4, 2024</time><strong>Plateau and Fort St. John</strong><p>Canfor announced plans to close both sawmills. <a href="https://www.canfor.com/newsroom/2024-09-04/canfor-announces-closure-of-plateau-and-fort-st-john-sawmills-in-northern-bc">Company announcement</a></p></li>
+<li><time>May 9, 2024</time><strong>Bear Lake</strong><p>Canfor announced a permanent closure of its Polar sawmill after a pause that began in January. <a href="https://www.canfor.com/newsroom/2024-05-09/canfor-announces-permanent-closure-of-polar-sawmill-and-suspension-of-planned-reinvestment-in-houston-bc">Company announcement</a></p></li>
+<li><time>January 25, 2023</time><strong>Chetwynd and Houston</strong><p>Canfor announced a permanent closure at Chetwynd and a temporary one at Houston. <a href="https://www.canfor.com/newsroom/2023-01-25/canfor-restructuring-bc-operations-to-create-a-more-sustainable-footprint">Company announcement</a></p></li>
+</ol></section>
+<details open><summary>How to read these estimates</summary>
+<p>The estimates come from Statistics Canada’s <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610001701">Monthly Sawmills Survey, table 16-10-0017-01</a>. Methods changed in January 2019. Earlier observations in this series are modelled. Production and shipments cover a month. Stocks measure a balance and should never be added across months. Shipments can include inventory from other months.</p>
+<p>Data quality runs from A (excellent), B (very good), C (good) to D (acceptable). E means use with caution. F is too unreliable to publish, x is confidential and .. means unavailable. A dash means no published value. A rounded zero can hide a small amount. Charts leave missing values blank.</p>
+<p id="check"></p><a href="https://github.com/jsdyer/millshift/tree/main/captures">Source archive</a> · <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a></details>
+</main><footer class="wrap"><p>By Jeffrey Dyer · Independent adaptation. No government endorsement. Selections stay in your browser.</p><a href="https://coolcode.ca/exportneighbours/">Explore Canadian exports</a> · <a href="https://coolcode.ca/steelquota/">See steel quotas</a></footer></body></html>

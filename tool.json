@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "millshift",
+  "title": "Mill Shift",
+  "description": "Are sawmills making more lumber or just shipping more? Compare production, shipments and stocks by region since 2014.",
+  "category": "money",
+  "tags": [
+    "sawmills",
+    "lumber",
+    "softwood",
+    "timber",
+    "forestry",
+    "shipments",
+    "inventory",
+    "stocks"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/millshift/",
+  "source": "https://github.com/jsdyer/millshift",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada’s Monthly Sawmills Survey reports lumber in thousands of cubic metres and flags suppressed cells.",
+    "cadence": "Weekly source checks"
   }
 }

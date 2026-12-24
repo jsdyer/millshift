@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "refresh.py"
+  ],
+  "scope": "Statistics Canada’s Monthly Sawmills Survey reports lumber in thousands of cubic metres and flags suppressed cells.",
+  "selector": "region",
+  "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1610001701"
+}
