@@ -1,0 +1,10 @@
+{
+  "source": "https://www150.statcan.gc.ca/n1/tbl/csv/16100017-eng.zip",
+  "captured_utc": "2026-12-25T20:06:05+00:00",
+  "source_sha256": "04aec5236e0b8a9e319692e97f70de6ca142ffee8596a2b4b7ff68568300e81c",
+  "csv_sha256": "4639401dca9fd81b5de65fdaaa0743c5f97945fa492f5dbee036a869f539ddce",
+  "rows": 54885,
+  "first": "2014-01",
+  "last": "2026-09",
+  "file": "lumber-4639401dca9f.csv"
+}

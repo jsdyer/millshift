@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-25T16:45:58+00:00",
-  "started_at": "2026-12-25T16:45:56+00:00",
+  "checked_at": "2026-12-25T20:06:06+00:00",
+  "started_at": "2026-12-25T20:06:04+00:00",
   "source_scope": "Statistics Canada’s Monthly Sawmills Survey reports lumber in thousands of cubic metres and flags suppressed cells.",
   "programs": [
     "refresh.py"
   ],
-  "sha256": "7de5ebae876614a6ce85d7a51e922d7a17b736dc45f7df4b9ceb858170c7529e"
+  "sha256": "adf9eb0eaa350ee42ed5ddfbbc9b59448b1e30de00014a91fd746ceed67a1399"
 }
